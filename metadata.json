@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix TripMate AI — Intelligent Multi-Agent Travel Planner",
+  "description": "Multi-agent AI travel planning platform with transport comparison across 15+ modes, interactive maps, live weather and FX adapters, local intelligence, budget calculation, and editable itineraries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

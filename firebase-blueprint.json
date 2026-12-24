@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "ConnectionCheck": {
+      "title": "Connection Check",
+      "description": "Minimal sentinel document used to verify Firestore client connectivity. Client access is denied by default security rules.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Connectivity marker."
+        }
+      },
+      "required": ["ok"]
+    }
+  },
+  "firestore": {
+    "/test/connection": {
+      "schema": {
+        "$ref": "#/entities/ConnectionCheck"
+      },
+      "description": "Startup connectivity check path. TripMate AI persists user accounts and trips on its authenticated Express server."
+    }
+  }
+}

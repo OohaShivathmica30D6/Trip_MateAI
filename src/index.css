@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Castellar", "Cinzel", "Bell MT", Georgia, serif;
+  --font-heading: "Bell MT", "Libre Baskerville", "Baskerville Old Face", Georgia, serif;
+  --font-sans: "Baskerville Old Face", "Libre Baskerville", "Cormorant Garamond", "Bell MT", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --tm-accent: #0F4C5C;
+  --tm-accent-hover: #0B3844;
+  --tm-accent-soft: rgba(15, 76, 92, 0.09);
+  --tm-accent-border: rgba(15, 76, 92, 0.25);
+  --tm-banner-from: #0E2F3B;
+  --tm-banner-to: #1E4E5F;
+  --tm-bg-light: #FAF8F4;
+  --tm-surface-tint: rgba(15, 76, 92, 0.04);
+  --tm-ink-accent: #0F4C5C;
+}
+
+.dark {
+  --tm-ink-accent: #7DD3D8;
+  --tm-accent-soft: rgba(125, 211, 216, 0.12);
+  --tm-accent-border: rgba(125, 211, 216, 0.3);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--tm-bg-light);
+    @apply text-[#171614] dark:bg-[#0C0B10] dark:text-[#F6F3EC] transition-colors duration-300;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+.font-castellar {
+  font-family: var(--font-display);
+}
+
+.font-bell {
+  font-family: var(--font-heading);
+}
+
+.font-baskerville {
+  font-family: var(--font-sans);
+}
+
+.tm-accent-bg {
+  background-color: var(--tm-accent);
+  color: #ffffff;
+}
+
+.tm-accent-bg:hover {
+  background-color: var(--tm-accent-hover);
+}
+
+.tm-accent-text {
+  color: var(--tm-ink-accent);
+}
+
+.tm-accent-soft {
+  background-color: var(--tm-accent-soft);
+  border-color: var(--tm-accent-border);
+}
+
+.tm-accent-border {
+  border-color: var(--tm-accent);
+}
+
+.tm-theme-banner {
+  background: linear-gradient(120deg, var(--tm-banner-from) 0%, var(--tm-banner-to) 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet map refinements for light and dark surfaces */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #ebe6dc;
+}
+
+.dark .leaflet-container {
+  background: #161824;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(195deg) brightness(0.9) contrast(0.92) saturate(0.55);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.2);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #15141c;
+  color: #f6f3ec;
+}
+
+/* Print-friendly PDF itinerary dossier */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #171614 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
